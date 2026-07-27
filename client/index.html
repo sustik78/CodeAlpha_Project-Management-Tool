@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeAlpha Project Management Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <span>CodeAlpha</span> PM Tool
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Centered Welcome -->
+  <main>
+    <div class="centered-container">
+      <div class="welcome-card">
+        <h1>Welcome to PM Tool</h1>
+        <p>A simple, clean, and collaborative project management application inspired by Trello and Asana. Organize your projects, assign tasks to teammates, write comments, and track progress on a custom Kanban board.</p>
+        <div class="welcome-actions">
+          <a href="login.html" class="btn btn-primary">Log In</a>
+          <a href="register.html" class="btn btn-secondary">Register Now</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 CodeAlpha. All rights reserved. Designed for College Internship Project.</p>
+  </footer>
+
+  <!-- Simple script to check session and auto-redirect if already logged in -->
+  <script>
+    fetch('/session')
+      .then(res => res.json())
+      .then(data => {
+        if (data.loggedIn) {
+          window.location.href = 'dashboard.html';
+        }
+      })
+      .catch(err => console.error('Session check failed:', err));
+  </script>
+</body>
+</html>

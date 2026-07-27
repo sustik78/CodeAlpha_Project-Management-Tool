@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Board - CodeAlpha PM Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Load Socket.io client script -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <span>CodeAlpha</span> PM Tool
+      </div>
+      <ul class="nav-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><span id="userNameDisplay" style="font-weight: 600; font-size: 0.95rem; opacity: 0.9;">Loading...</span></li>
+        <li><button onclick="logoutUser()" class="btn-logout">Logout</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main>
+    <!-- Back Navigation Link -->
+    <div style="margin-bottom: 1.5rem;">
+      <a href="dashboard.html" style="font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem;">
+        &larr; Back to Dashboard
+      </a>
+    </div>
+
+    <!-- Project Information Header -->
+    <div class="project-info-header">
+      <div class="project-info-details">
+        <h1 id="boardProjectName">Loading Project...</h1>
+        <p id="boardProjectDesc">Retrieving project description details...</p>
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="openAddTaskModal()">+ Add Task</button>
+      </div>
+    </div>
+
+    <!-- Kanban Board Grid -->
+    <div class="board-container">
+      <!-- To Do Column -->
+      <div class="board-column">
+        <div class="column-header todo">
+          <span class="column-title">To Do <span id="count-todo" class="column-count">0</span></span>
+        </div>
+        <div id="column-todo-cards" class="column-cards">
+          <!-- Cards populated by JS -->
+        </div>
+      </div>
+
+      <!-- In Progress Column -->
+      <div class="board-column">
+        <div class="column-header inprogress">
+          <span class="column-title">In Progress <span id="count-inprogress" class="column-count">0</span></span>
+        </div>
+        <div id="column-inprogress-cards" class="column-cards">
+          <!-- Cards populated by JS -->
+        </div>
+      </div>
+
+      <!-- Completed Column -->
+      <div class="board-column">
+        <div class="column-header completed">
+          <span class="column-title">Completed <span id="count-completed" class="column-count">0</span></span>
+        </div>
+        <div id="column-completed-cards" class="column-cards">
+          <!-- Cards populated by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add/Edit Task Modal -->
+  <div id="taskModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="taskModalTitle">Add New Task</h3>
+        <button class="close-modal" onclick="closeTaskModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Message Alerts -->
+        <div id="taskModalAlert" class="alert alert-danger" style="display: none;"></div>
+        
+        <form id="taskForm">
+          <input type="hidden" id="taskIdInput">
+          
+          <div class="form-group">
+            <label for="taskTitle">Task Title</label>
+            <input type="text" id="taskTitle" class="form-control" placeholder="e.g. Design Dashboard UI" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="taskDesc">Description</label>
+            <textarea id="taskDesc" class="form-control" rows="3" placeholder="Details about this task..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="taskAssignee">Assign To</label>
+            <select id="taskAssignee" class="form-control">
+              <option value="">-- Select Teammate --</option>
+              <!-- Filled from /users API -->
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="taskDueDate">Due Date</label>
+            <input type="date" id="taskDueDate" class="form-control">
+          </div>
+          
+          <div class="form-group">
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus" class="form-control">
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeTaskModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitTaskForm()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comments Modal -->
+  <div id="commentsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Task Comments</h3>
+        <button class="close-modal" onclick="closeCommentsModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4 id="commentTaskTitle" style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-muted);">Task Details</h4>
+        
+        <!-- Comments list scroll wrapper -->
+        <div class="comments-section">
+          <div id="commentsList" class="comments-list">
+            <!-- Dynamically populated comments -->
+          </div>
+          
+          <!-- Add Comment Form -->
+          <div class="comment-input-area">
+            <input type="hidden" id="commentTaskIdInput">
+            <textarea id="newCommentText" class="form-control" rows="2" placeholder="Write a comment... (No edit/delete once posted)"></textarea>
+            <button class="btn btn-primary btn-sm" onclick="submitComment()" style="align-self: flex-end;">Post Comment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time Toast Notifications Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 CodeAlpha. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/project.js"></script>
+</body>
+</html>

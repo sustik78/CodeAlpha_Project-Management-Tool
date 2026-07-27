@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CodeAlpha PM Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Load Socket.io client script -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <span>CodeAlpha</span> PM Tool
+      </div>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="active-link">Dashboard</a></li>
+        <li><span id="userNameDisplay" style="font-weight: 600; font-size: 0.95rem; opacity: 0.9;">Loading...</span></li>
+        <li><button onclick="logoutUser()" class="btn-logout">Logout</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main>
+    <!-- Welcome Header & Create Project Button -->
+    <div class="dashboard-header">
+      <h1>Projects <span>Dashboard</span></h1>
+      <button class="btn btn-primary" onclick="openCreateProjectModal()">+ Create Project</button>
+    </div>
+
+    <!-- Statistics Grid cards -->
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <span class="stat-label">Total Projects</span>
+        <span class="stat-value" id="stat-total-projects">0</span>
+      </div>
+      <div class="stat-card amber">
+        <span class="stat-label">Pending Tasks</span>
+        <span class="stat-value" id="stat-pending-tasks">0</span>
+      </div>
+      <div class="stat-card emerald">
+        <span class="stat-label">Completed Tasks</span>
+        <span class="stat-value" id="stat-completed-tasks">0</span>
+      </div>
+      <div class="stat-card rose">
+        <span class="stat-label">Total Tasks</span>
+        <span class="stat-value" id="stat-total-tasks">0</span>
+      </div>
+    </div>
+
+    <!-- Project Lists Section -->
+    <div class="section-title">
+      <h2>Your Projects</h2>
+    </div>
+    
+    <!-- Projects Grid Container -->
+    <div id="projectsContainer" class="projects-grid">
+      <!-- Loading skeleton / placeholder -->
+      <div class="empty-state">
+        <p>Loading your projects...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create/Edit Project Modal -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Create New Project</h3>
+        <button class="close-modal" onclick="closeProjectModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Error Alerts -->
+        <div id="modalAlert" class="alert alert-danger" style="display: none;"></div>
+        
+        <form id="projectForm">
+          <input type="hidden" id="projectIdInput">
+          <div class="form-group">
+            <label for="projectName">Project Name</label>
+            <input type="text" id="projectName" class="form-control" placeholder="e.g. Website Redesign" required>
+          </div>
+          <div class="form-group">
+            <label for="projectDesc">Description</label>
+            <textarea id="projectDesc" class="form-control" rows="4" placeholder="Brief details about this project..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeProjectModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitProjectForm()">Save Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time Toast Notifications Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 CodeAlpha. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
